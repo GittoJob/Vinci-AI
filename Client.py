@@ -1,10 +1,12 @@
 import ollama
 
-MODEL = "llama3.2"
+MODEL = "qwen2.5:3b"
 
 print("=== Local AI Chat ===")
 print(f"Model: {MODEL}")
 print("Type 'exit' to quit.\n")
+
+tools = []
 
 while True:
     prompt = input("You: ")
@@ -19,7 +21,8 @@ while True:
         response = ollama.chat(
             model=MODEL,
             messages=[
-                {"role": "user", "content": prompt}
+                {"role": "user", "content": prompt},
+                {"role": "assistant", "content": ""} #Chat Geschiedenis Voor toekomstig Chat Contex Functies
             ]
         )
 
