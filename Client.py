@@ -1,8 +1,13 @@
 import ollama
+import Tools.Web
 
 MODEL = ollama.list().models[0].model
 
-tools = []
+available_functions = {
+    "Search": Search
+}
+
+tools = [Search]
 
 print("=== Local AI Chat ===")
 print(f"Model: {MODEL}")
