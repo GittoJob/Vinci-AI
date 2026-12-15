@@ -1,6 +1,6 @@
 import ollama
 
-MODEL = "N/A"
+MODEL = ollama.list().models[0].model
 
 tools = []
 
