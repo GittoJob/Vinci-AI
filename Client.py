@@ -10,20 +10,19 @@ print("Type '/help' to To list commands.")
 
 def Input(prompt):
     try:
-        response = ollama.chat(
+        stream = ollama.chat(
             model=MODEL,
-            messages=[
-    
-                {"role": "user", "content": prompt},
-                {"role": "assistant", "content": ""} #Chat Geschiedenis Voor toekomstig Chat Contex Functies
-            ]
+            messages=[{"role": "user", "content": prompt}],
+            stream=True,
         )
 
-        return response.message.content
+        print(f"{MODEL}: ", end="", flush=True)
+        for chunk in stream:
+            print(chunk.message.content, end="", flush=True)
+        print()
 
     except Exception as e:
-        print(f"Error: {e}")
-        return None
+        print(f"\nError: {e}")
 
 
 
@@ -64,5 +63,4 @@ while True:
         Command(prompt)
         continue
 
-    output=Input(prompt)
-    print(f"{MODEL}: {output}")
+    Input(prompt)

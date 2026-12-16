@@ -12,7 +12,10 @@ if privacy_policy == "see":
 
 if privacy_policy == "yes":
     print("Thank you for accepting the privacy policy.")
-    subprocess.run([sys.executable, str(Path(__file__).with_name("Client.py"))], check=True)
+    result = subprocess.run([sys.executable, str(Path(__file__).with_name("Client.py"))])
+    if result.returncode != 0:
+        print(f"The client stopped with error code {result.returncode}.")
+    input("Press Enter to close...")
 
 if privacy_policy == "no":
     print("You must accept the privacy policy to use this application.")
